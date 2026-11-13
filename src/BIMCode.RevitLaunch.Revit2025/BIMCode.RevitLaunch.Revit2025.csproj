@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RevitApiDir Condition="'$(RevitApiDir)' == ''">$(ProgramW6432)\Autodesk\Revit 2025</RevitApiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BIMCode.RevitLaunch.Core\BIMCode.RevitLaunch.Core.csproj" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiDir)\RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiDir)\RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="ValidateLocalRevitApi" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(OS)' != 'Windows_NT'"
+           Text="The Revit 2025 add-in requires Windows and local Autodesk assemblies." />
+    <Error Condition="!Exists('$(RevitApiDir)\RevitAPI.dll')"
+           Text="RevitAPI.dll is missing from '$(RevitApiDir)'. Set RevitApiDir to your local Revit 2025 directory; do not copy Autodesk assemblies into this repository." />
+    <Error Condition="!Exists('$(RevitApiDir)\RevitAPIUI.dll')"
+           Text="RevitAPIUI.dll is missing from '$(RevitApiDir)'. Set RevitApiDir to your local Revit 2025 directory; do not copy Autodesk assemblies into this repository." />
+  </Target>
+</Project>

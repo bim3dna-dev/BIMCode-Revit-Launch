@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.2" PrivateAssets="all" />
+    <ProjectReference Include="..\..\src\BIMCode.RevitLaunch.Core\BIMCode.RevitLaunch.Core.csproj" />
+    <ProjectReference Include="..\..\src\BIMCode.RevitLaunch.Launcher\BIMCode.RevitLaunch.Launcher.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

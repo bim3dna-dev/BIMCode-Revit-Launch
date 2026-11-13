@@ -1,0 +1,44 @@
+# Build and editor output
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+TestResults/
+artifacts/
+
+# Local settings and secrets
+.env
+.env.*
+*.local.json
+*.local.props
+*.local.targets
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Autodesk binaries and private model/input data must stay outside Git.
+*.[dD][lL][lL]
+*.[eE][xX][eE]
+*.[pP][dD][bB]
+*.[rR][vV][tT]
+*.[rR][vV][aA]
+*.[rR][fF][aA]
+*.[rR][tT][eE]
+*.[dD][wW][gG]
+*.[iI][fF][cC]
+
+# Local-only diagnostics, including copies of the standard M1 session/report files.
+private/
+diagnostics/
+reports/
+sessions/
+*.ndjson
+session.json
+report.json
+report.md
+*.log
+*.binlog
