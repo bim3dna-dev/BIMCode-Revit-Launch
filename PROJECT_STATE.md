@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-11-10 (Europe/Sarajevo), focused R2 closed-process baseline finalized (no host run).
+Last updated 2026-11-18 (Europe/Sarajevo), after archiving R2S5 and checking R6 recorder and rollback readiness.
 
 ## Product objective
 
@@ -22,23 +22,69 @@ journal loading evidence and unchanged diagnostic storage/registration/bundle.
 The disposable-fixture N01 check now **passes within bounded non-mutation
 scope**, supported by unchanged file bytes/metadata, recorded lifecycle and
 IsModified samples, source review and owner-reported UI observations.
-R2 now supplies actual shell exits 130/0, simultaneous native process/session
+The original R2 run supplied actual shell exits 130/0, simultaneous native process/session
 bindings, independent monitored B completion and final A observer shutdown after
 the owner normally closed its identified Home window. It remains **partial/pending**:
 B's model opening is verified; no model opening was demonstrated in A. The
-complete two-model workflow and reliable paired post-detach UI evidence remain
-unresolved. A's launcher-observed Revit exit/code remains unknown after detachment.
+complete two-model workflow and paired post-detach UI evidence were unresolved
+in that run. A's launcher-observed Revit exit/code remains unknown after detachment.
 The separate R2S1a/R2S1b run now verifies both assigned model openings/idle,
 concurrent native/window/session bindings, actual shell exits 130/0 and final
 shutdowns. Both original processes have exited. It remains partial/pending:
 the owner confirms no concrete non-editing UI action was performed, and B's
 model closed before A's, so the required B response after A closure was not
 demonstrated. These supplemental findings do not rewrite the original R2 run.
-A fresh R2S2a/R2S2b packet now prepares only the missing concrete responses
-and A-first closure order. Its scripts, offline checks and closed-process
-baseline are complete. Readiness was finalized after the owner closed the
-existing instance; no Revit or product monitor was present. No launch was
-performed; R2S2 is ready but unperformed, and R2 and overall M1 remain pending.
+R2S2 ran on 2026-11-13; both originals have now ended. A's report is finalized
+at 110/530 (incomplete, non-provisional after detach; Revit exit unknown), while
+B's current 479/486 complete report is preserved. A delayed fingerprint check
+matches. Two select-A gates remain failed with missing required answers; B and
+B-after-A responses and the native A-exit/B-open checkpoint are missing. A
+separate private input revision now validates each answer and handles EOF;
+offline checks passed. R2S2 remained partial.
+R2S3 was interrupted at a-window: A's identified Home window was minimized
+and enabled. B's prelaunch correctly refused the missing a-open gate. A's
+actual launcher exit is 130; its original native process has conclusively ended.
+A separate read-only probe identified QueryFullProcessImageNameW as the WinError
+31 source; exact creation time and a signaled handle establish exit independently.
+A's preserved provisional report is now finalized at 275/538, non-provisional
+but incomplete after detachment, with launcher-observed Revit exit/code unknown.
+A separate private query correction passed offline checks; historical failed
+gates remain unchanged. No model opening or required paired UI evidence was
+added by R2S3. That run remains partial, with no live R2S3 checkpoint to resume.
+R2S4 ended partial. Both original instances opened their assigned models, reached
+qualifying idle and survived A's launcher detachment. A's launcher returned 130.
+B's monitor recorded Revit exit 0 and its launcher returned 0. The first select-A
+record contains the operator's pipe selection/highlight/Esc/clear account and zero
+matching foreground samples. Both documents and observers closed before the retry
+preflight on 18 November. B's document closed while A's observer was still running.
+The retry stopped before capture and its one-use reservation remains unconsumed.
+R2S4 did not establish the paired responses or required A-exit/B-still-open order.
+
+**R2 host behavior passed for the two R2S5 fixtures.** The operator recorded
+selection, visible highlighting and clearing with Esc in both bound windows
+after A detached, then again in B after native A exited. At that checkpoint
+B's original document and monitor were still live. B closed successfully after
+its final response. Both observers recorded shutdown. The exit files record
+launcher A 130 and B 0. A's Revit exit code is unknown. B's is 0.
+
+**Historical packet preservation failed.** Eleven zero-byte R2S1 stderr files
+verified at readiness were absent on review. The two previously documented
+absences at preparation concern different files. The 23 protected fingerprints
+and both registration and bundle inventories matched at collection.
+
+**The formal R2S5 final checkpoint failed** on the first missing R2S1 review
+file. The independent collection and offline comparison account for the skipped
+session checks. All 75 prior session file hashes matched and the only new
+sessions were A and B. Exact loss time and cause remain unknown. The detailed
+path comparison and three window-attribution records are in the
+[R2S5 acceptance record](docs/M1_HOST_ACCEPTANCE.md#r2s5-offline-reconciliation).
+
+A durable, access-restricted archive outside Git holds the R2S5 packet and
+both reconciliation documents as reviewed. Verification compared the source
+before and after copying with the destination, including 99 subdirectories
+and the size and SHA-256 of all 545 files (40,448,156 bytes). The archive
+includes its verification manifest. The three verdicts above stand.
+
 **Overall host acceptance remains pending**; broader non-mutation coverage,
 total instrumentation overhead, remaining host cases and full deployment/removal
 acceptance are not established.
@@ -327,11 +373,6 @@ Only the existing unresolved host requirements remain:
 
 - R1: an already prepared, qualified linked fixture and distinct-document
   opening behavior; actual emitted events and active-document identity routing.
-- R2: supplemental evidence now supports both assigned openings, simultaneous
-  native/window/session separation, actual shell exits and shutdown. Concrete
-  non-editing UI responses in each bound model window, and B remaining responsive
-  with its model open after A closes, remain unperformed. Do not repeat supported
-  opening checks as if their evidence were still missing.
 - R3: isolated invalid-correlation and absent-registration cases, with normal
   host interaction and no persisted rejected observations.
 - R4: an available distinct safe opening-failure route and actual closure
@@ -367,13 +408,16 @@ requires disclosing this difference and resolving any exact-metadata
 restoration requirement before toggling registration; manual file replacement
 is not an approved workaround. Full installer/uninstall remains M4.
 
-Next action: preserve both ended R2 runs and use only the new focused R2S2
-packet for the owner-run check. Closed-process readiness is now captured;
-start the existing private Checks command first, then Terminal A only on its
-prompt and Terminal B only after A's opening gate passes. Follow the
-selection/A-native-exit/B-selection/last-B-exit gates; never restart an old
-launcher. This task finalized the baseline only and launched no host.
-R2 remains independent of R1.
+R2 is closed to further host runs and final-gate retries. The next operator
+action for R6 is a single no-Revit camera rehearsal using two Enter cues.
+The local 30 fps OBS setup lacks a physical-input view. The available frame
+reader was checked with synthetic timestamps. Camera cadence, endpoint
+visibility and uncertainty remain unqualified. Condition A is also blocked on
+exact rollback-history restoration. The current receipt is active with no
+previous bundle. Guarded reactivation would make the current bundle its own
+previous version. The active manifest and all three current bundle files
+matched on inspection. See the [R6 preflight](docs/M1_HOST_ACCEPTANCE.md#r6-recorder-and-rollback-preflight-2026-11-18).
+R1 separately needs an already prepared, qualified disposable linked fixture.
 Keep other capability-blocked rows unverified until safe methods are available.
 Do not repeat B01 or replace N01's baseline.
 Overall M1 host acceptance remains pending; no optimization, GUI, installer or
@@ -718,3 +762,298 @@ repository. No product source, deployment, fixture, Revit setting, cache, SDK,
 commit or push change occurred. Original R2 and R2S1 results remain partial
 with their own limitations. R2S2 is unperformed/pending, overall M1 remains
 pending, and this focused procedure makes no performance/overhead claim.
+
+
+### R2S2 reconciliation and private input correction (2026-11-16)
+
+The run occurred on 2026-11-13 after the historical preparation above. Original
+packet and review ZIP remain unchanged. A separate private folder holds source
+snapshots, native identity/stability checks, delayed fingerprints, report-command
+outputs, helper revision/diffs and offline input tests.
+
+Both original Revit/monitor identities are absent now; two samples five seconds
+apart confirmed stable streams and metadata. A's provisional JSON/Markdown
+reports were preserved before regeneration. CLI report returned 0; final A
+boundaries are 110/530, incomplete and non-provisional with missing_endpoint
+and monitor_detached. No Revit exit code was invented. B's complete 479/486 report,
+all raw streams and unrelated sessions remain unchanged.
+
+Delayed comparison captured 2026-11-16 10:43:43.173949 UTC matches all 23 recorded
+SHA-256/size/last-write/creation/file-identity fingerprints plus registration and
+bundle inventories. It is not immediate post-run evidence or universal proof
+of non-mutation. There were no differences to attribute or investigate.
+
+A read-only recheck at **2026-11-16 11:36:48.832035 UTC** again matched all 23
+fingerprints and both inventories. Original native identities remained absent,
+and five-second samples confirmed unchanged stable streams and current reports.
+A's already-final report was not regenerated; its preserved provisional backup,
+B's report, original packet/ZIP, failed answers and helper revision are intact.
+The existing offline input-test results remain applicable to the unchanged
+revision; no new host run or duplicate gate result was created.
+
+Both select-A gates remain failed. The first reports pipe selection/highlight/
+Esc/clear but leaves correctWindow blank; the second also leaves performedSelection
+blank and records element=yes. Exact original prompt-code replay reproduces
+these dictionaries from supplied blank lines. The confirmed defect is advancing
+without validating each answer; the historical origin of the blanks remains
+unknown. Extra/queued Enter input, prompt confusion or a terminal transport
+problem cannot be chosen as the cause without a raw input/keystroke record.
+EOF is distinct and does not explain the completed historical dictionaries.
+
+Separate private checks/checkpoint/input code now labels questions/accepted
+answers, re-prompts invalid input immediately, retains no/unknown observations,
+records rejected entries and partial EOF answers, and keeps window attribution
+separate. Python owns readiness and questions within each checkpoint; explicit
+ready replaces empty Enter. The original private helper and its manifests remain
+unchanged. The revision has no READY/config/session binding/launch scripts.
+
+Eight focused offline input tests passed, including the real revised finally
+block preserving partial answers. Git Bash/Python CRLF, blank/invalid input,
+explicit EOF and unconfigured-revision guard checks passed; Bash/Python syntax
+passed. No product build/test or Revit host run was needed or performed.
+
+No select-B, select-B-after-A, a-exited or final Checks evidence is fabricated.
+Document closure A-before-B is supported, but native A-exit-before-B-response
+remains unverified; current absence does not supply that historical checkpoint.
+Only a later fresh pair can complete the missing live responses/order. All
+earlier accepted scopes and R1/R3-R6 requirements remain unchanged. R2 and overall
+M1 remain pending; no performance claim, deployment/runtime change, commit or
+push was made.
+
+
+### Fresh R2S3 preparation (2026-11-16)
+
+Historical preparation status only; the interrupted run is reconciled below.
+
+A bounded search of existing BIMCode private temporary packets found no R2S3
+configuration before creation. One fresh shared packet now has R2S3a/R2S3b IDs,
+resolved Checks/A/B/final-collection commands, exclusive exit files and one-use
+launch reservations. Both monitoring terminals use that exact packet. The
+original distinct R2a/R2b copies and product deployment are reused unchanged.
+
+The corrected operator_input/workflow/native/process-inventory files match the
+specified revision byte-for-byte. Its completed diagnosis and eight offline
+input tests were reused, not repeated. Only configuration, new start-order and
+failure-capture behavior were checked. Checks must start before A; A opening/
+idle must pass before B. No live checkpoint or launch reservation was created.
+
+After the owner closed the existing Revit instance, the closed-process baseline
+passed at 2026-11-16 12:16:36 UTC. No Revit/product monitor was present. All 23
+protected fingerprints, registration/receipt/bundle checks match. The new
+baseline records 12 existing sessions / 60 files and 18 journals. Previous R2,
+R2S1, R2S2, reconciliation, helper revision and review-ZIP evidence is preserved.
+
+Final collection is independent of acceptance gates and requires no operator
+input. It saves capture-time fingerprints first, raw streams and saved reports,
+exact process identities/state, existing checkpoint/response records and bound
+journals. It derives JSON and Markdown privately from copied inputs; source
+reports are never overwritten. A live/unknown process or missing/corrupt stream
+remains explicit. An ambiguous unbound session is not silently assigned to A/B.
+Missing gates remain missing; detached A Revit exit evidence remains unknown.
+
+Checks automatically captures on failure/EOF/interruption and exit. The final
+phase also captures before strict validation, then the exit capture includes
+any resulting final gate. Standalone collect-final can be invoked repeatedly,
+creating fresh folders, so an interrupted workflow cannot block later shutdown/
+report/preservation capture. Actual timestamps prevent a later capture being
+mislabelled as an immediate post-run comparison.
+
+The private snapshot report formatter built with the existing SDK, no new
+package dependency and unchanged Core, with zero warnings/errors. New synthetic
+collector checks covered ended/unknown/live process adapters, missing gates/B
+binding/observer log and a fingerprint mismatch; JSON/Markdown and raw evidence
+were retained without source writes or invented passes. Bash failure-trap and
+start-order checks passed, along with Python/Bash syntax. Product builds and the
+completed input test suite were not rerun. No Revit launch, model/settings change,
+runtime/deployment change, commit or push occurred. R2S3 is ready but unperformed;
+R2 and overall M1/performance acceptance remain pending.
+
+
+### Interrupted R2S3 reconciliation (2026-11-16)
+
+The original packet, supplied final collection, failed checkpoints and all
+earlier R2 evidence are preserved. New evidence and private helper revision 3
+are in a separate reconciliation folder outside Git, not a fresh host packet.
+
+The saved a-window inventory and owner confirmation agree: the identified A
+Home window was visible, minimized=true and enabled=true. Minimization is the
+specific failure reason; the historical generic "disabled or minimized" result
+remains unchanged. Checks-start/prelaunch-A passed, a-window failed, and
+prelaunch-B refused missing a-open. No guarded B launch/session/exit, model
+opening/qualifying idle, selection response or final Checks pass is recorded.
+The corrected input questionnaire was not reached; this is not a recurrence
+of the R2S2 answer-validation defect.
+
+Independent probes at 14:38:20 and 14:38:25 UTC matched the original process's
+creation FILETIME exactly and found WaitForSingleObject signaled (0). The
+OS-reported exit time is 14:20:18.1156431 UTC. GetProcessTimes and
+GetExitCodeProcess succeeded; QueryFullProcessImageNameW alone reproduced
+WinError 31. Replaying the unchanged original helper produced a traceback at
+that exact image query. Its exception prevented returning the already-read
+identity and executing the wait. The collector therefore recorded unverified,
+not exited. The error text does not establish a device failure or Revit crash;
+exit is established independently, not inferred from error 31 or PID alone.
+
+All five session files were stable across the five-second probes. Both saved
+provisional reports (session 275/259 and collection 275/538) were preserved.
+The existing CLI report command returned 0 and finalized A at 275/538:
+non-provisional, incomplete, missing_endpoint and monitor_detached. Actual
+launcher exit remains 130; no launcher process_exited event or Revit exit code
+is invented from independent native metadata. Application closing is observer
+535, shutdown 537 and durable end 538; launcher end is 275. Sequences are
+contiguous, native/session identities agree, and both final health records
+have zero drops/snapshot errors, no writer fault and no stream-limit flag.
+There are no document events or attributable UI responses. No saved journal
+binding exists; fixture association remains unverified.
+
+The supplied 14:20:21 UTC preservation comparison matches all 23 protected
+fingerprints and both inventories. A separate delayed comparison at
+14:38:57 UTC also matches SHA-256, size, timestamps and file identities, plus
+registration and bundle inventories. Neither comparison establishes a missing
+interaction checkpoint or universal non-mutation.
+
+Separate native-query revision 3 retains named per-query failures, classifies
+only from exact identity and wait evidence, distinguishes PID reuse, and
+preserves unknown state when required queries fail. Unavailable image metadata
+still fails the existing strict live-image gate. Ten focused offline tests
+passed, including the unchanged collector/real snapshot formatter with ended,
+unknown and reused-PID adapters. Reports retain unknown launcher exit evidence,
+source snapshots stay unchanged, and missing gates are never promoted. Python
+syntax and documentation checks passed; product builds/input tests were not
+rerun. No product runtime/deployment, host run, process termination, new host
+packet, commit or push occurred. R2 remains partial and overall M1 pending.
+
+
+### Fresh R2S4 sequential preparation (2026-11-16)
+
+One fresh shared packet was created after a bounded search found no existing
+R2S4 configuration. New IDs are R2S4a/R2S4b. All seven earlier evidence roots,
+including the R2S3 packet/reconciliation, are preserved. Existing disposable
+copies and their qualification are reused because file bytes/identities match.
+
+The configured operator-input/workflow/process-inventory files are byte-identical
+to verified R2S2 revision 2. Native process handling and the collector are
+byte-identical to verified R2S3 revision 3. Actual imports and hashes were checked;
+the prior eight input and ten native/collector tests were reused, not rerun.
+Only new packet wiring, window recovery, sequential guidance and display/status
+handling received focused offline checks.
+
+Checks shows one current action/terminal command. It explicitly leaves launchers
+monitoring, offers no second launch on a window retry, and preserves failed
+attempts. Minimized/enabled and disabled windows are recorded separately.
+Only minimization receives restore-existing-window/recheck-same-phase guidance,
+with exact native/session/monitor validation still required.
+
+The sole detachment instruction appears after both opening gates. The private
+wrapper retains the CLI's earlier banner in its raw log while displaying a
+monitoring instruction. The CLI remains a direct foreground command; its actual
+exit is recorded immediately. A separate file-log viewer avoids a pipe/EOF
+dependency on the continuing Revit child. Offline injected 130/0 results were
+recorded correctly; real-host behavior remains to be observed. Existing input
+validation, separate attribution/operator records and independent final capture
+are retained. Product runtime and deployment are unchanged.
+
+Final closed-process readiness passed at 2026-11-16 15:18:41 UTC: no Revit or
+product monitor present, all 23 protected fingerprints and registration/receipt/
+bundle checks match. Baseline inventory is 13 sessions / 65 files and 19 journals;
+51 immutable packet/helper/reference files are hashed. A preliminary readiness
+capture and superseded display-wrapper preparation are retained privately.
+No launch reservation, exit file, session binding or host gate was created.
+
+Focused offline checks, Python/Bash syntax, documentation privacy/whitespace and
+preservation checks passed. The first console-test fixture had a shell-quoting
+error, retained and corrected; the final direct-CLI display/status check passed.
+No product build, unrelated test, reconciliation rerun, Revit launch, settings/
+model/deployment change, commit or push occurred. R2S4 is prepared/unperformed;
+R2 stays partial and overall M1/performance acceptance stays pending.
+
+
+### R2S4 select-A attribution review (2026-11-16)
+
+The failed attempt and supplied collection were preserved in a separate private
+review folder. Actual operator answers are complete: correct window/selection/
+highlight/Esc/clear yes, element Pipe, edits no, unexpected none. The rejected
+"yea" was immediately re-prompted and explicitly answered yes; there is no
+missing-answer/input-validation failure. Answers and failed gate were not edited.
+
+The exact runtime predicate requires exactNativeBeforeAndAfter, at least eight
+matching foreground samples, and sameDocumentStillOpen. The first and last were
+true. Matching samples were zero, and the raw foreground list is empty. Samples
+must have A's exact main-window HWND and assigned fixture stem in the title,
+after native.foreground has filtered to A's PID. The capture window was
+15:51:26.987299 to 15:51:57.034536 UTC. No different-HWND/title sample was
+recorded; the helper does not retain rejected global foreground/PID results.
+
+The already-saved post-answer A journal records pipe selection at 15:51:03.400
+UTC and an accelerator cancel at 15:51:05.402 UTC, using the configured UTC+1
+journal offset. These precede attribution readiness/sampling and support the
+reported earlier action, not the absent samples or independently observed
+visual highlight/clearing. No reason for the owner acting before readiness is
+inferred, nor is the foreground window during the empty interval invented.
+
+Read-only current checks matched both original creation times and found their
+same model windows visible, enabled and unminimized. A's monitor is absent and
+its exit file records 130; B's original monitor is live and has no exit result.
+Both original document lifetimes remain open with no closing events. Current
+visibility/heartbeat cannot repair past attribution. The persisted attribution
+JSON lacks sameDocumentStillOpen because it was written before that field was
+added in memory; the selection assessment and before/after snapshots record
+true. This serialization ordering did not cause the failed runtime predicate.
+
+No report was regenerated, helper/gate/answer changed, action repeated, window
+focused, process restarted or terminated, or product/deployment modified.
+No additional host case or full run is prepared. All existing evidence remains;
+R2 and overall M1 acceptance remain partial/pending.
+
+
+### Authorized same-session select-A retry preparation (2026-11-18)
+
+The owner authorized one new timed select-A action, performed manually, using
+the original R2S4 sessions. Fresh checks matched exact A/B process creation times,
+both assigned document lifetimes/openings/idle, and B's original active monitor.
+A remains detached with recorded launcher exit 130. Both model windows are
+present, enabled and unminimized. Streams are contiguous with matching identities
+and zero recorded drops/snapshot errors/writer faults/limit exhaustion. Recent
+active health records were checked against the same-frequency Windows QPC;
+the 10:33:01 UTC recheck found ages under five seconds. No prior result was
+substituted for these current checks.
+
+Source inspection confirmed that the original prompt led directly into sampling
+without an explicit ACTIVE announcement and discarded other-PID/unavailable
+foreground observations. Original files and integrity manifest remain unchanged.
+A separate select-A-v2 revision in the existing packet reuses the unchanged
+correlation/journal/opening/idle and operator-input rules. It adds explicit
+ACTIVE/FINISHED signals, instructions to keep A foreground for the complete
+30-second interval, and records every poll as matched, unmatched or unavailable.
+Other processes' titles are omitted; their PID/HWND and mismatch category remain.
+The same exact A PID/HWND/model-title and minimum-eight-match predicate applies.
+
+Prerequisites are rechecked on execution and immediately before capture.
+An exclusive marker consumes the single retry when capture starts. Preflight
+failure performs no action; interruption/EOF retains partial evidence and cannot
+pass. Only a successful new attempt can create a select-A gate pointing to new
+evidence. No old answers/results are rewritten, and no subsequent phase runs.
+
+Four focused offline checks passed: start/end order and all-poll persistence,
+strict match/mismatch/unavailable classification, interruption/exception evidence,
+and the unchanged eight-sample/negative-answer gate. Python/Bash syntax passed.
+No product build, prior test suite, real retry, launcher restart, model closure,
+runtime/deployment change, commit or push was performed. The failed select-A
+remains failed; retry and overall R2/M1 acceptance remain pending.
+
+### R2S5 readiness (2026-11-18)
+
+The offline workflow exercised the three timed observations and their closure
+gates using synthetic windows, identities, answers and a clock. Four sampler tests
+and two workflow tests passed. The tests retained all polls, rejected seven
+matches, and withheld later prompts for a live A, a changed B lifetime, an
+absent B monitor or a failed selection. Bash and Python syntax checks passed.
+
+The closed-process check verified 23 protected fixture/deployment/tool files,
+the active receipt, registration and bundle inventory. The baseline includes
+15 prior sessions (75 files) and 21 journals. All 297 R2S4 packet files were
+preserved. Two older inventories listed zero-byte files already absent at
+preparation, one in R2 and one in R2S1. The private packet retains the differences,
+the initial failed readiness record, and the inventory of files actually present.
+R2 was still partial at readiness. The later R2S5 reconciliation above records
+the host result, the archive discrepancy and the failed formal checkpoint.
