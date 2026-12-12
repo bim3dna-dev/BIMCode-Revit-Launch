@@ -583,7 +583,9 @@ Do not repeat B01 or replace N01's baseline.
 Overall M1 host acceptance remains pending; no optimization, GUI, installer or
 M2-M4 work is authorized here.
 
-2026-12-12: Host O was qualified read-only on 2026-12-11 by Q2. Before any further host run: (1) an off-host copy of ARCHIVE-1, verified against its manifest (owner); (2) a documentation change moving the runbook's private packet location out of Temp; (3) locating the R6 frame-timestamp reader or authorizing a replacement, and recording a reference hash for the R6 cue script. The R6 no-Revit camera rehearsal follows, subject to separate authorization.
+2026-12-12: Host O was qualified read-only on 2026-12-11 by Q2. Before any further host run: (1) an off-host copy of ARCHIVE-1, verified against its manifest (owner) — done 2026-12-12; (2) a documentation change moving the runbook's private packet location out of Temp; (3) locating the R6 frame-timestamp reader or authorizing a replacement, and recording a reference hash for the R6 cue script. The R6 no-Revit camera rehearsal follows, subject to separate authorization.
+
+2026-12-12: off-host copy of ARCHIVE-1 verified, 549/549 files, 40,736,623 bytes, SHA-256 match against the source (B1_VERIFIED, owner-run, read-only check). This is the 545-file R2S5 packet (40,448,156 bytes, matched against its manifest) plus verification.json, two reconciliation snapshots and the R6 cue script.
 
 ### R2 preparation — historical record (2026-11-08)
 
