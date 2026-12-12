@@ -1,6 +1,6 @@
 # Project state
 
-Last updated 2026-12-12 (Europe/Sarajevo), Q1.2: runbook evidence-packet location moved out of Temp; Host D remote access verified. Earlier: 2026-12-12 (Europe/Sarajevo), Q2 Host O qualification recorded (Q1.1) on top of the Claude Code migration reconciliation (Q1, 2026-12-11). Previous update 2026-11-18, after archiving R2S5 and checking R6 recorder and rollback readiness.
+Last updated 2026-12-12 (Europe/Sarajevo), Q1.3: R6 reader replacement and cue-script reference recorded. Earlier: 2026-12-12 (Europe/Sarajevo), Q1.2: runbook evidence-packet location moved out of Temp; Host D remote access verified. Earlier: 2026-12-12 (Europe/Sarajevo), Q2 Host O qualification recorded (Q1.1) on top of the Claude Code migration reconciliation (Q1, 2026-12-11). Previous update 2026-11-18, after archiving R2S5 and checking R6 recorder and rollback readiness.
 
 ## Product objective
 
@@ -275,6 +275,27 @@ These statements are left unchanged as historical records:
   revision 3, R2S5 sampler and workflow.
 - Found but UNVERIFIABLE (no reference hash): R6 cue script.
 - NOT FOUND within the packets and ARCHIVE-1: R6 frame-timestamp reader.
+
+2026-12-12: the cue script is now verified against its reference, and a replacement reader exists; see R6 tooling (2026-12-12).
+
+No gate status changed. Overall M1 host acceptance remains pending. R2 remains closed.
+
+## R6 tooling (2026-12-12)
+
+Status of the private R6 tooling after a read-only search on Host O and R6-T1
+(Host O, 2026-12-12; agent-run, offline; PASS_WITH_FINDINGS, accepted by the
+owner).
+
+| Item | Status | Basis |
+| --- | --- | --- |
+| Original frame-timestamp reader | One-time inline smoke test on synthetic timestamps; never a retained file | Read-only search on Host O |
+| Replacement reader 1.0.0 | Private tooling outside Git; 44/44 tests; synthetic clips T01-T09 match the specification after one owner-approved expected-value correction; not applied to a real recording | R6-T1 |
+| R6 cue script | Verified against its reference; source of record is a Codex session log | R6-T1; owner decision |
+| Codex session log backup | Off-host copy confirmed by an owner-run SHA-256 comparison after an earlier agent check found a different file | Owner statement |
+| Host O tools | ffprobe and ffmpeg 9.0.2, owner-installed 2026-10-20 | R6-T1 |
+| External recorder | Not qualified | Unchanged |
+
+Reference hashes and tool locations are kept privately with the evidence.
 
 No gate status changed. Overall M1 host acceptance remains pending. R2 remains closed.
 
@@ -586,9 +607,13 @@ Do not repeat B01 or replace N01's baseline.
 Overall M1 host acceptance remains pending; no optimization, GUI, installer or
 M2-M4 work is authorized here.
 
+Superseded 2026-12-12 (Q1.3): the frame reader mentioned above was a one-time inline smoke test; see R6 tooling (2026-12-12).
+
 2026-12-12: Host O was qualified read-only on 2026-12-11 by Q2. Before any further host run: (1) an off-host copy of ARCHIVE-1, verified against its manifest (owner) — done 2026-12-12; (2) a documentation change moving the runbook's private packet location out of Temp; (3) locating the R6 frame-timestamp reader or authorizing a replacement, and recording a reference hash for the R6 cue script. The R6 no-Revit camera rehearsal follows, subject to separate authorization.
 
 2026-12-12: item (2) done (Q1.2). Runbook step 1 now creates packets under an owner-set private root outside Temp (`BIMCODE_EVIDENCE_ROOT`); earlier packets and records are unchanged.
+
+2026-12-12: item (3) done (R6-T1, Q1.3). The R6 cue script is verified against its reference, and a private replacement frame reader 1.0.0 exists; see R6 tooling (2026-12-12). The R6 no-Revit camera rehearsal remains next, subject to separate authorization and a recorder of at least 120 fps that frames the physical key and the display.
 
 2026-12-12: off-host copy of ARCHIVE-1 verified, 549/549 files, 40,736,623 bytes, SHA-256 match against the source (B1_VERIFIED, owner-run, read-only check). This is the 545-file R2S5 packet (40,448,156 bytes, matched against its manifest) plus verification.json, two reconciliation snapshots and the R6 cue script.
 

@@ -1476,6 +1476,15 @@ repeated frames, playback speed and timing uncertainty before any host series.
 Keep the subsequent startup and opening comparisons separate. Where the
 uncertainty overlaps the budget, record the comparison as inconclusive.
 
+**Superseded 2026-12-12 (Q1.3).** The 2026-11-18 "frame-timestamp reader" was
+not a retained tool: it was a one-time inline smoke test that read synthetic
+120 fps timestamps. A private replacement reader (version 1.0.0) now exists
+outside Git. It was verified offline on synthetic clips only and has not been
+applied to a real recording. The cue script is verified against a privately
+recorded reference hash, with a Codex session log as the source of record
+(owner decision). No recorder is qualified. The next operator action, this
+protocol and its budgets are unchanged.
+
 **Guarded reactivation restores the bundle but changes rollback history.**
 The live active manifest matched the receipt and pointed at the current
 bundle. All three bundle files matched. The receipt has no previous bundle.
