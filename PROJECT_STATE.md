@@ -1,6 +1,6 @@
 # Project state
 
-Last updated 2026-11-18 (Europe/Sarajevo), after archiving R2S5 and checking R6 recorder and rollback readiness.
+Last updated 2026-12-12 (Europe/Sarajevo), Q2 Host O qualification recorded (Q1.1) on top of the Claude Code migration reconciliation (Q1, 2026-12-11). Previous update 2026-11-18, after archiving R2S5 and checking R6 recorder and rollback readiness.
 
 ## Product objective
 
@@ -98,11 +98,15 @@ unavailable with an explicit reason, never truncated/hash-matched by prefix.
 The prepared host procedure separates unregistered, registered/dormant and
 registered/collecting conditions. No material product decision remains open.
 
+The 2026-12-11 repository and host-baseline reconciliation is recorded under Claude Code migration reconciliation; it changes no gate status.
+
+Q2 (2026-12-11) verified the owner's laptop as Host O, the original qualified host. Its working copy, registration, 23 protected fingerprints, session store and ARCHIVE-1 match the recorded baseline. All files in the earlier Temp evidence packets are gone; ARCHIVE-1 is now the only copy of the R2S5 evidence. See Host O qualification (Q2, 2026-12-11). No gate status changed.
+
 ## Repository identity and preservation
 
 - Workspace identity: BIMCode Revit Launch, local working copy.
 - Remote rechecked: https://github.com/bim3dna-dev/BIMCode-Revit-Launch.git.
-- Branch remains main; HEAD remains a5b26ca (first commit).
+- Recorded on 2026-11-18: branch main; HEAD a5b26ca (first commit). Superseded on 2026-12-11; see Claude Code migration reconciliation.
 - At M0 inception only README.md was tracked. At M1 start the completed M0
   scaffold and its later SDK-discovery/build-helper corrections were existing
   uncommitted work. That foundation is preserved and extended, not reset.
@@ -113,7 +117,163 @@ registered/collecting conditions. No material product decision remains open.
   those old helper hashes are not a valid M1 baseline.
 - The solution gains one test project. .gitignore retains M0 rules and adds
   standard M1 session/observation/report names to protect local diagnostic data.
-- No staging, commit or push occurred. Generated output remains ignored.
+- Recorded on 2026-11-18: no staging, commit or push occurred in the recorded tasks. Superseded on 2026-12-11; see Claude Code migration reconciliation. Generated output remains ignored.
+
+## Claude Code migration reconciliation (2026-12-11)
+
+Sources: read-only Git inspection on Host D on 2026-12-11; Q0 and Q0.1
+qualifications, 2026-12-11 (private, outside Git); owner statements dated
+2026-12-11. No build, test, CLI, Revit, deployment or removal was run.
+
+### Git state
+
+Verified read-only on Host D on 2026-12-11:
+
+| Commit | Author date | Committer date | File scope |
+| --- | --- | --- | --- |
+| a5b26ca | 2026-11-03T11:11:59+01:00 | 2026-11-03T11:11:59+01:00 | README.md only |
+| 964b642 | 2026-11-13T14:25:26+01:00 | 2026-11-13T14:25:26+01:00 | 43 files: M0 and M1 source, scripts, tests and documentation |
+| 1c42bd3 | 2026-12-11T19:34:03+01:00 | 2026-12-11T19:34:03+01:00 | PROJECT_STATE.md and docs/M1_HOST_ACCEPTANCE.md only |
+
+The Host D clone is on main at 1c42bd3 with a clean worktree and no stash.
+It was cloned from origin on 2026-12-11, so 964b642 and 1c42bd3 were present
+on origin at clone time. From Host D, two read-only `git ls-remote` queries on
+2026-12-11 failed with a certificate error (exit 128), so remote freshness from
+Host D is unverified. From Host O, a read-only `git ls-remote` on 2026-12-11
+(Q2) found GitHub main at 1c42bd3, equal to Host O's HEAD and local origin/main.
+
+Verified on Host O (reflog, Q2), times +01:00:
+
+| Commit | Committed | Pushed |
+| --- | --- | --- |
+| a5b26ca | 2026-11-03 11:11:59 | 2026-11-03 11:12:35 |
+| 964b642 | 2026-11-13 14:25:26 | 2026-11-13 14:25:34 |
+| 1c42bd3 | 2026-12-11 19:34:03 | 2026-12-11 19:34:10 |
+
+964b642 was committed and pushed on 2026-11-13, before the 2026-11-18 update.
+The 2026-11-18 Git-state lines (HEAD a5b26ca; no commit) were therefore already
+out of date on Host O when written. No cause is assigned.
+
+### Commit intent and authorization
+
+Owner statement, 2026-12-11: "Most of the work was done on the laptop. The
+owner pushed the repository to GitHub on 2026-12-11; the desktop copy was then
+obtained from GitHub." Verified on Host O (reflog, Q2): pushes occurred on
+2026-11-03, 2026-11-13 and 2026-12-11. The first push was on 2026-11-03; the
+2026-12-11 push was the latest of three. Who authorized each commit is not
+stated. Q2 verified that Host O is the owner's laptop.
+
+### Record gap
+
+No state entry covers 2026-11-18 to 2026-12-11. Owner statement, 2026-12-11:
+no activity in that period is stated beyond the 2026-12-11 push described above.
+
+### Host baselines
+
+| Item | Host O (original qualified host) | Host D (desktop host) |
+| --- | --- | --- |
+| Status of these values | Verified read-only 2026-12-11 (Q2) | Verified read-only 2026-12-11 (Q0) |
+| Location | Owner's laptop, verified 2026-12-11 (Q2) | Desktop clone described above |
+| Working-copy folder name | Differs from Host D's (host difference) | Differs from Host O's (host difference) |
+| Revit | 2025.4.4, build 20251111_1515 | Build 20250815_1515 |
+| Revit API assemblies | 25.4.40.0 | 25.4.30.30 |
+| .NET SDK | Private SDK 8.0.425; SDK 10.0.403 in the standard location, installed intentionally (owner statement, 2026-12-12); documented builds use the explicit private SDK 8.0.425 | 8.0.407 and 9.0.201 in the standard location; no private SDK |
+| Reference packs | 8.0.31 | Not recorded |
+| Product registration | Active | None |
+| Diagnostic session store | 17 sessions after R2S5 | None |
+| Evidence archive | Outside Git; location not recorded here | Not found within a bounded search |
+
+Rules:
+
+- Historical evidence keeps its status.
+- Host D differences are host differences, not drift or regressions.
+- Drift on Host O is established only by re-verification on Host O.
+- Every acceptance run names its host.
+- Binaries built on Host D are changed binaries for acceptance purposes.
+
+### Agent migration
+
+The implementation agent changed from OpenAI Codex to Claude Code on
+2026-12-11. Tracked files contained no Codex-specific content. CLAUDE.md
+imports AGENTS.md, which remains authoritative.
+
+### Handover of record
+
+Repository documentation through 2026-11-18, the Git history and the owner
+statements above are accepted by the owner as a documented substitute for the
+missing Codex exit audit. Named gaps: decisions made only outside the
+repository, the state of the original working copy, 2026-11-18 to 2026-12-11
+activity, and evidence/tooling locations.
+
+### Unchanged
+
+M1 is implemented and automatically verified; overall Windows/Revit host
+acceptance remains pending. R2 is closed to further host runs and final-gate
+retries. The R2S5 bounded behavioral pass stands, as do the historical packet
+preservation failure (11 R2S1 files, cause unknown) and the formal R2S5 final
+checkpoint failure. All R1, R3, R4, R5 and R6 boundaries are unchanged. M2-M4
+are not implemented and not authorized. No gate status changed in this
+reconciliation.
+
+## Host O qualification (Q2, 2026-12-11)
+
+Method: verified read-only on Host O, 2026-12-11 23:26 +01:00, in plan mode,
+with Claude Code 2.1.345 and Revit closed. Private details (Part B) are kept
+outside Git.
+
+Overall result: HOST_O_CONFIRMED_WITH_DRIFT. Host O is the owner's laptop.
+
+| Element | Verdict | Key facts |
+| --- | --- | --- |
+| Working copy | MATCH | HEAD, local origin/main and GitHub main (`git ls-remote` from Host O) are all 1c42bd3. Nothing modified, untracked, stashed or unpushed. Its folder name differs from the Host D clone's (host difference). Push times are in the Git state table above. |
+| Local Codex checkpoint reference | No action | One local-only reference: a tree identical to HEAD's, dated 2026-11-18, never pushed. |
+| Host fingerprint | DRIFTED (one item) | Revit 2025.4.4 build 20251111_1515(x64), API assemblies 25.4.40.0, private SDK 8.0.425 and reference packs 8.0.31 match. The standard 64-bit dotnet location now holds SDK 10.0.403 (folder created 2026-11-03 13:03 +01:00); the record says runtimes only. Owner statement, 2026-12-12: "installed on purpose". |
+| Registration | MATCH | 10 manifests and the receipt unchanged; receipt active with no previous bundle; three bundle files match; recomputed bundle ID equals the receipt's. |
+| Protected fingerprints | MATCH | 23/23 (hash, size, modification and creation time, file ID). |
+| Session store | MATCH | 17 sessions, 85 files. The 75 earlier files match the R2S5 readiness inventory; the 10 R2S5-A/B files match their archive copies; nothing added, removed or changed since 2026-11-18. |
+| ARCHIVE-1 | MATCH | 545/545 files, 40,448,156 bytes and 99/99 folders against its manifest; both reconciliation snapshots match; no extra files. |
+| Temp evidence packets | DRIFTED | PACKET-01 to PACKET-11 recorded 1,433 files; none are present. The R2S5 source packet recorded 545 files; none are present. See Evidence preservation. |
+| Journals | Informational | 12 now, 21 at R2S5 readiness. Journals rotate. |
+| Private tooling | See Private tooling | Three items found and matching, one unverifiable, one not found. |
+
+### Evidence preservation
+
+All files in the earlier Temp evidence packets are gone. PACKET-01 to PACKET-11
+recorded 1,433 files, including all 297 R2S4 packet files; none are present.
+The R2S5 source packet recorded 545 files; none are present, and its archive
+copy is intact. Only folder trees remain; their last folder changes were on
+2026-11-26 and 2026-11-30. ARCHIVE-1 is now the only copy of the R2S5 evidence
+and of the hash lists for the lost packets. No cause is attributed.
+
+Cleanup exposure on Host O: Storage Sense automatic runs are off; its
+temporary-file deletion option is on; its schedule is "during low free disk
+space". All 16 project packet folders were under Temp; ARCHIVE-1 is not.
+
+The R2S5 verdicts stand; their packet survives in ARCHIVE-1.
+
+### Superseded historical statements
+
+These statements are left unchanged as historical records:
+
+- PROJECT_STATE.md, the R2S5 status paragraphs under "Current milestone and
+  status" and the subsections from "Supplemental R2 preparation — historical
+  record (2026-11-09)" to "R2S5 readiness (2026-11-18)": statements that earlier
+  packets are preserved. Superseded as of 2026-12-11 for the Temp packets.
+- PROJECT_STATE.md, "Development prerequisites and discovery history": the M0
+  statement that the standard dotnet locations had runtimes but no SDK.
+  Superseded as of 2026-12-11 for the standard SDK location on Host O.
+- docs/M1_HOST_ACCEPTANCE.md, the header and the R2S1 to R2S5 records:
+  statements that original packets remain intact. Superseded as of 2026-12-11
+  for the Temp packets.
+
+### Private tooling
+
+- Found in ARCHIVE-1 and matching: R2S5 collector, native-identity query
+  revision 3, R2S5 sampler and workflow.
+- Found but UNVERIFIABLE (no reference hash): R6 cue script.
+- NOT FOUND within the packets and ARCHIVE-1: R6 frame-timestamp reader.
+
+No gate status changed. Overall M1 host acceptance remains pending. R2 remains closed.
 
 ## What actually exists
 
@@ -422,6 +582,8 @@ Keep other capability-blocked rows unverified until safe methods are available.
 Do not repeat B01 or replace N01's baseline.
 Overall M1 host acceptance remains pending; no optimization, GUI, installer or
 M2-M4 work is authorized here.
+
+2026-12-12: Host O was qualified read-only on 2026-12-11 by Q2. Before any further host run: (1) an off-host copy of ARCHIVE-1, verified against its manifest (owner); (2) a documentation change moving the runbook's private packet location out of Temp; (3) locating the R6 frame-timestamp reader or authorizing a replacement, and recording a reference hash for the R6 cue script. The R6 no-Revit camera rehearsal follows, subject to separate authorization.
 
 ### R2 preparation — historical record (2026-11-08)
 

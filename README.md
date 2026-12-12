@@ -31,9 +31,9 @@ add-ins have completed.
 
 Use Git Bash from this repository. Prerequisites: Windows x64, a compatible
 .NET 8 SDK and Windows Desktop reference pack, and the real Revit 2025 API
-assemblies. The existing private SDK was verified as **8.0.425**, with reference
+assemblies. On the original qualified host, the existing private SDK was verified as **8.0.425**, with reference
 packs **8.0.31**; the local Autodesk assemblies are **25.4.40.0**.
-Standard dotnet installations on this machine contain runtimes but no SDK.
+When first recorded, standard dotnet installations on that host contained runtimes but no SDK; it now also has an intentionally installed SDK 10.0.403, which the documented builds do not use. Other hosts differ; see PROJECT_STATE.md.
 
 ```bash
 export DOTNET="$(cygpath -u "$LOCALAPPDATA")/BIMCode/dotnet/dotnet.exe"
@@ -46,8 +46,10 @@ bash -n scripts/*.sh
 
 `DOTNET` is a quoted executable override, not a command with extra arguments.
 It defaults to `dotnet` and does not change permanent PATH. Unchanged
-`global.json` selects stable .NET 8 with `latestFeature` roll-forward, selecting
-8.0.425 here. No SDK installation or upgrade is necessary.
+`global.json` selects stable .NET 8 with `latestFeature` roll-forward. With the
+explicit private `DOTNET` executable on the original qualified host, this
+selects 8.0.425; other hosts may select a different 8.0 feature band or none
+(see PROJECT_STATE.md). No SDK installation or upgrade is necessary.
 
 The default API directory is `C:/Program Files/Autodesk/Revit 2025`.
 Set `REVIT_2025_DIR` for another local installation; direct MSBuild accepts
@@ -154,3 +156,4 @@ not implemented.
 See [architecture](docs/ARCHITECTURE.md),
 [measurement contracts](docs/M1_MEASUREMENTS.md),
 [milestones](docs/MILESTONES.md), and [test policy](tests/README.md).
+Engineering rules are in [AGENTS.md](AGENTS.md).

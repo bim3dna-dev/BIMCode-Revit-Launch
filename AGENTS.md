@@ -9,6 +9,7 @@
   validation evidence, blockers, and the next concrete action.
 - Report implemented, tested, and Revit-host-accepted status separately. A build,
   static check, or offline test does not establish Revit host acceptance.
+- Name the host for every environment or host observation. Differences between hosts are host differences, not regressions; compare a host only with its own recorded baseline.
 - Keep core logic independent of Revit and Windows integration. Autodesk API
   references belong only in the version-specific add-in project.
 - Use the Revit API only in valid API contexts. Never access Revit objects from
