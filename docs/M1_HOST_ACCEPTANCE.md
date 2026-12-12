@@ -293,12 +293,30 @@ Create the private packet **once per experiment**. Do not run this mktemp block
 separately in both monitoring terminals. For a prepared R2 packet, use its two
 resolved terminal blocks; both must reference that exact existing packet.
 
+**Packet location changed 2026-12-12 (Q1.2).** Earlier packets were created
+with `mktemp` under `%LOCALAPPDATA%/Temp` as `bimcode-m1-remaining.*`, using the
+line `evidence_dir="$(mktemp -d "$(cygpath -u "$LOCALAPPDATA")/Temp/bimcode-m1-remaining.XXXXXX")"`.
+All files in those packets were found missing on 2026-12-11; the R2S5 packet
+survives in ARCHIVE-1 (see the Host O qualification in PROJECT_STATE.md). New
+packets are created under a private evidence root that the owner sets on each
+host in `BIMCODE_EVIDENCE_ROOT`, outside Temp, the repository and synced
+folders. Its value is never committed. Historical records below that mention
+mktemp or Temp packets describe the earlier procedure and are unchanged.
+
 ```bash
 export DOTNET="$(cygpath -u "$LOCALAPPDATA")/BIMCode/dotnet/dotnet.exe"
 cli='src/BIMCode.RevitLaunch.Launcher/bin/Release/net8.0-windows/BIMCode.RevitLaunch.Launcher.dll'
 revit_exe="$(cygpath -u "$PROGRAMFILES")/Autodesk/Revit 2025/Revit.exe"
 sessions_dir="$(cygpath -u "$LOCALAPPDATA")/BIMCode/RevitLaunch/sessions"
-evidence_dir="$(mktemp -d "$(cygpath -u "$LOCALAPPDATA")/Temp/bimcode-m1-remaining.XXXXXX")"
+# Private evidence root, set privately per host; never Temp, the repository or a synced folder.
+: "${BIMCODE_EVIDENCE_ROOT:?Set BIMCODE_EVIDENCE_ROOT to the private evidence root}"
+evidence_root="$(cygpath -u "$BIMCODE_EVIDENCE_ROOT")"
+repo_root="$(cygpath -u "$(git rev-parse --show-toplevel)")"
+case "${evidence_root,,}/" in
+    */temp/*|*/tmp/*|"${repo_root,,}"/*) echo "Refusing evidence root: $evidence_root" >&2; exit 1 ;;
+esac
+[[ -d "$evidence_root" ]] || exit 1
+evidence_dir="$(mktemp -d "$evidence_root/bimcode-m1-remaining.XXXXXX")"
 [[ -f "$DOTNET" && -f "$cli" && -f "$revit_exe" ]] || exit 1
 ```
 

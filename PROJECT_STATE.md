@@ -1,6 +1,6 @@
 # Project state
 
-Last updated 2026-12-12 (Europe/Sarajevo), Q2 Host O qualification recorded (Q1.1) on top of the Claude Code migration reconciliation (Q1, 2026-12-11). Previous update 2026-11-18, after archiving R2S5 and checking R6 recorder and rollback readiness.
+Last updated 2026-12-12 (Europe/Sarajevo), Q1.2: runbook evidence-packet location moved out of Temp; Host D remote access verified. Earlier: 2026-12-12 (Europe/Sarajevo), Q2 Host O qualification recorded (Q1.1) on top of the Claude Code migration reconciliation (Q1, 2026-12-11). Previous update 2026-11-18, after archiving R2S5 and checking R6 recorder and rollback readiness.
 
 ## Product objective
 
@@ -142,6 +142,8 @@ on origin at clone time. From Host D, two read-only `git ls-remote` queries on
 Host D is unverified. From Host O, a read-only `git ls-remote` on 2026-12-11
 (Q2) found GitHub main at 1c42bd3, equal to Host O's HEAD and local origin/main.
 
+Superseded 2026-12-12: from Host D, git ls-remote returned 1c42bd3 and a fast-forward push 1c42bd3..2bd0ad1 succeeded (verified from the origin/main reflog, 2026-12-12T16:12:35+01:00); GitHub main and both hosts are at 2bd0ad1 (Host O by owner-run git pull --ff-only). Cause of the 2026-12-11 failures, owner statement: antivirus HTTPS scanning presented a certificate from its own root, which Git's bundled CA store does not trust; resolved by an antivirus exception for github.com. Git TLS keys configured on Host D (system level, 2026-12-12): http.sslBackend (openssl) and http.sslCAInfo (Git's bundled CA file); no http.sslVerify setting at any level.
+
 Verified on Host O (reflog, Q2), times +01:00:
 
 | Commit | Committed | Pushed |
@@ -250,6 +252,7 @@ temporary-file deletion option is on; its schedule is "during low free disk
 space". All 16 project packet folders were under Temp; ARCHIVE-1 is not.
 
 The R2S5 verdicts stand; their packet survives in ARCHIVE-1.
+2026-12-12: the runbook's packet location was moved out of Temp (Q1.2).
 
 ### Superseded historical statements
 
@@ -584,6 +587,8 @@ Overall M1 host acceptance remains pending; no optimization, GUI, installer or
 M2-M4 work is authorized here.
 
 2026-12-12: Host O was qualified read-only on 2026-12-11 by Q2. Before any further host run: (1) an off-host copy of ARCHIVE-1, verified against its manifest (owner) — done 2026-12-12; (2) a documentation change moving the runbook's private packet location out of Temp; (3) locating the R6 frame-timestamp reader or authorizing a replacement, and recording a reference hash for the R6 cue script. The R6 no-Revit camera rehearsal follows, subject to separate authorization.
+
+2026-12-12: item (2) done (Q1.2). Runbook step 1 now creates packets under an owner-set private root outside Temp (`BIMCODE_EVIDENCE_ROOT`); earlier packets and records are unchanged.
 
 2026-12-12: off-host copy of ARCHIVE-1 verified, 549/549 files, 40,736,623 bytes, SHA-256 match against the source (B1_VERIFIED, owner-run, read-only check). This is the 545-file R2S5 packet (40,448,156 bytes, matched against its manifest) plus verification.json, two reconciliation snapshots and the R6 cue script.
 
